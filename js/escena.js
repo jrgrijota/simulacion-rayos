@@ -655,7 +655,7 @@ function seriesGraficas() {
         g1: { tipo: 'l', tit: i18n.t('Lo que ves y lo que oyes'), ud: i18n.t('intensidad (%)'), t1, dt: t1 > 30 ? 10 : t1 > 15 ? 5 : t1 > 10 ? 2 : 1, y0: 0, y1: 100, dy: 25, cursor: activo ? t : null, tramos: tr,
             series: [{ pts: luz, c: THEME.gLuz, lab: i18n.t('luz'), sinPunto: true }, { pts: son, c: THEME.gSon, lab: i18n.t('sonido'), sinPunto: true }] },
         g2: { tipo: 'l', tit: i18n.t('Distancia frente a retraso'), ud: 'd (km)', t1: tmax, dt: tmax > 30 ? 10 : tmax > 15 ? 5 : 3, ...rango(0, dmax), y0: 0,
-            series: [{ pts: [[0, 0], [tmax, 0.343 * tmax]], c: THEME.gSon, lab: 'd = 0,343 · t', sinPunto: true }], puntos: ptsMed },
+            series: [{ pts: [[0, 0], [tmax, 0.343 * tmax]], c: THEME.gSon, lab: i18n.t('d = 0,343 · t'), sinPunto: true }], puntos: ptsMed },
     };
 }
 function zonasGraficas() {
