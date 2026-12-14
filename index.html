@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayos y tormentas — Simulación interactiva</title>
+    <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
+    <meta name="description" content="Una tormenta se carga y lanza rayos: mira a cámara lenta el líder escalonado, los trazadores y la descarga de retorno que sube. Cuenta dónde caen y mide a qué distancia está la tormenta con el trueno.">
+    <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/rayos/">
+    <script>(function(){var d={"en":"en/simulations/","ca":"ca/simulacions/","eu":"eu/simulazioak/","gl":"gl/simulacions/"}[new URLSearchParams(location.search).get('lang')];if(d)document.getElementById('canonical').href='https://simulaciencia.es/'+d+'rayos/';})();</script>
+    <script src="js/i18n-en.js"></script>
+    <script src="js/i18n-ca.js"></script>
+    <script src="js/i18n-eu.js"></script>
+    <script src="js/i18n-gl.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/vendor/p5.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estilo-juego.css">
+    <link rel="stylesheet" href="css/escena-comun.css">
+    <link rel="stylesheet" href="css/escena.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="js/estadisticas.js" data-sim="sim-rayos"></script>
+    <!-- Sello simulaciencia.es: en escritorio, js/escena.js lo gira en vertical a la derecha de la escena; en móvil queda abajo -->
+    <script src="js/sello.js" data-contenedor="main.simulation-panel" data-esquina="br" data-margen-derecho="14"></script>
+</head>
+<body class="modo-tormenta">
+    <!-- Tema guardado, antes de pintar: Pizarra (oscuro) por defecto; ?tema=simulaciencia|claro|oscuro|contraste manda -->
+    <script>(function(){var t=null;try{t=localStorage.getItem('sim-rayos-tema');}catch(e){}var q={simulaciencia:'marca',marca:'marca',claro:'light',contraste:'contrast',oscuro:'dark'}[new URLSearchParams(location.search).get('tema')];if(q)t=q;var c=document.body.classList;if(t==='marca')c.add('theme-light','theme-marca');else if(t==='light'||t==='contrast')c.add('theme-'+t);})();</script>
+
+    <!-- ── CABECERA COMÚN ─────────────────────────────────────── -->
+    <header class="barra-sup">
+        <div class="marca-sim">
+            <svg class="header-icon-svg" width="42" height="42" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="1.2" y="1.2" width="37.6" height="37.6" rx="11" fill="#1f5d8c" stroke="#071a2b" stroke-width="2.4"/>
+                <path d="M8 20a7 7 0 0 1 7-8a9 9 0 0 1 16 2a6 6 0 0 1 1 12h-22a5 5 0 0 1-2-6z" fill="#cfdceb" stroke="#071a2b" stroke-width="1.8"/>
+                <path d="M22 26l-5 7h5l-3 6l8-9h-5l3-4z" fill="#ffd84a" stroke="#071a2b" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <h1>Rayos y tormentas</h1>
+        </div>
+        <div class="carril modos" role="tablist" aria-label="Modo">
+            <button type="button" class="carril-btn" id="modo-tormenta" data-modo="tormenta" role="tab" aria-selected="true">La tormenta</button>
+            <button type="button" class="carril-btn" id="modo-trueno" data-modo="trueno" role="tab" aria-selected="false"><span class="solo-ancho">Relámpago y trueno</span><span class="solo-movil">Relámpago y trueno</span></button>
+        </div>
+        <div class="botones-sup">
+            <button id="btn-enlace" type="button" class="boton-suelto boton-redondo" aria-expanded="false" title="Copia un enlace que abre la simulación tal como está ahora" aria-label="Enlace para clase"><span aria-hidden="true">🔗</span></button>
+            <button id="btn-ayuda" type="button" class="boton-suelto boton-redondo" aria-expanded="false" aria-controls="panel-ayuda" title="Cómo leer la escena" aria-label="Cómo leer la escena">?</button>
+            <button id="btn-retos" type="button" class="boton-suelto boton-retos" aria-expanded="false" aria-controls="panel-retos"><span aria-hidden="true">★</span> <span class="btn-retos-txt">Retos</span></button>
+            <button id="theme-btn" class="theme-btn" title="Ajustes" aria-label="Ajustes" aria-expanded="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58
+                    c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96
+                    c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84
+                    c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33
+                    c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58
+                    C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61
+                    l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94
+                    l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54
+                    c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32
+                    c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z
+                    M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                </svg>
+            </button>
+            <div id="theme-panel" class="theme-panel" aria-hidden="true">
+                <label class="check-row" for="check-pantalla">
+                    <input type="checkbox" id="check-pantalla">
+                    <span>Pantalla completa</span>
+                </label>
+                <label class="check-row" for="check-destellos" title="El rayo brilla menos y el cielo no se ilumina">
+                    <input type="checkbox" id="check-destellos">
+                    <span>Sin destellos</span>
+                </label>
+                <p class="theme-panel-title">Tema visual</p>
+                <div class="theme-options">
+                    <button class="theme-opt" data-theme="marca">
+                        <span class="theme-swatch marca-swatch"></span>SimulaCiencia
+                    </button>
+                    <button class="theme-opt active" data-theme="dark">
+                        <span class="theme-swatch dark-swatch"></span>Oscuro
+                    </button>
+                    <button class="theme-opt" data-theme="light">
+                        <span class="theme-swatch light-swatch"></span>Claro
+                    </button>
+                    <button class="theme-opt" data-theme="contrast">
+                        <span class="theme-swatch contrast-swatch"></span>Alto contraste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── FILA DE CONTEXTO: cámara lenta o forma de medir · frase · tiempo y reiniciar ── -->
+    <div class="barra-sus">
+        <span class="barra-sus-label solo-tormenta" id="lab-ritmo">Cuando cae el rayo</span>
+        <div class="carril ritmos-rayo solo-tormenta" role="radiogroup" aria-labelledby="lab-ritmo">
+            <button type="button" class="carril-btn" data-ritmo-rayo="real" role="radio" aria-checked="false">Real</button>
+            <button type="button" class="carril-btn" data-ritmo-rayo="lenta" role="radio" aria-checked="true">Lenta</button>
+            <button type="button" class="carril-btn" data-ritmo-rayo="muy" role="radio" aria-checked="false">Muy lenta</button>
+        </div>
+        <span class="barra-sus-label solo-trueno" id="lab-medir">Medir el retraso</span>
+        <div class="carril medir solo-trueno" role="radiogroup" aria-labelledby="lab-medir">
+            <button type="button" class="carril-btn" data-medir="yo" role="radio" aria-checked="true">Contar yo</button>
+            <button type="button" class="carril-btn" data-medir="solo" role="radio" aria-checked="false">Cronómetro solo</button>
+        </div>
+        <p id="frase" class="sus-info"></p>
+        <div class="acciones-sim">
+            <div id="transporte" class="transporte-hueco"></div>
+            <button id="btn-reiniciar" type="button" class="boton-suelto" title="Volver al principio" aria-label="Reiniciar"><span aria-hidden="true">↺</span><span class="solo-ancho"> Reiniciar</span></button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b" data-reenvia="btn-ayuda" aria-label="Cómo leer la escena">?</button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b boton-retos" data-reenvia="btn-retos" aria-label="Retos"><span aria-hidden="true">★</span></button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <main class="simulation-panel">
+            <div id="escena" class="escena">
+                <div id="canvas-container"></div>
+                <!-- Mandos de «La tormenta», en la franja de abajo de la tarjeta de la escena -->
+                <div id="mandos-tormenta" class="mandos-lienzo mandos-rayos solo-tormenta">
+                    <div class="bloque-sl">
+                        <div class="fila-slider"><label for="sl-corriente">Corriente ascendente</label><span class="valor-slider" id="val-corriente">fuerte</span></div>
+                        <input type="range" id="sl-corriente" min="0" max="3" step="1" value="2">
+                        <div class="slider-bounds"><span>débil</span><span>muy fuerte</span></div>
+                    </div>
+                    <div class="bloque-botones">
+                        <button type="button" id="btn-siguiente" class="boton-suelto" aria-keyshortcuts="R"><span aria-hidden="true">⏩</span> Al siguiente rayo</button>
+                        <button type="button" id="btn-repetir" class="boton-suelto" aria-keyshortcuts="V" disabled><span aria-hidden="true">↺</span> Repetir el rayo</button>
+                    </div>
+                    <div class="bloque-sw">
+                        <button type="button" id="sw-cargas" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Cargas</button>
+                        <button type="button" id="sw-modelo" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Modelo</button>
+                    </div>
+                    <p class="nota-mando nota-arrastra solo-ancho">arrastra la nube<br>← → nube · R rayo</p>
+                </div>
+                <!-- Mandos de «Relámpago y trueno» -->
+                <div id="mandos-trueno" class="mandos-lienzo mandos-rayos solo-trueno">
+                    <div class="bloque-sl">
+                        <div class="fila-slider"><label for="sl-distancia">Distancia de la tormenta</label><span class="valor-slider" id="val-distancia">2,0 km</span></div>
+                        <input type="range" id="sl-distancia" min="5" max="150" step="1" value="20">
+                        <div class="slider-bounds" id="topes-distancia"><span>0,5 km</span><span>15 km</span></div>
+                        <button type="button" id="btn-otra" class="boton-suelto boton-otra" hidden><span aria-hidden="true">🎲</span> Otra tormenta</button>
+                    </div>
+                    <div class="bloque-botones">
+                        <div class="fila-botones">
+                            <button type="button" id="btn-relampago" class="boton-suelto" aria-keyshortcuts="L"><span aria-hidden="true">⚡</span> Relámpago</button>
+                            <button type="button" id="btn-oigo" class="boton-suelto boton-oigo" aria-keyshortcuts="O"><span aria-hidden="true">👂</span> ¡Lo oigo!</button>
+                        </div>
+                        <p class="nota-mando solo-ancho" id="nota-trueno">L relámpago · O ¡lo oigo! · ← → distancia</p>
+                        <form id="fila-calculo" class="fila-calculo" hidden>
+                            <label for="in-calculo">Tu cálculo</label>
+                            <input type="text" id="in-calculo" inputmode="decimal" autocomplete="off" placeholder="km" aria-describedby="nota-calculo">
+                            <span aria-hidden="true">km</span>
+                            <button type="submit" class="boton-suelto">Comprobar</button>
+                            <span class="sr-only" id="nota-calculo">Escribe a cuántos kilómetros está la tormenta</span>
+                        </form>
+                    </div>
+                    <div class="bloque-sw">
+                        <button type="button" id="sw-sonido" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Sonido</button>
+                        <button type="button" id="sw-ocultar" class="interruptor" role="switch" aria-checked="false"><span class="pista-sw" aria-hidden="true"></span>Ocultar km</button>
+                    </div>
+                </div>
+                <!-- Ampliar cada gráfica sobre la escena (y ✕ para volver; también Esc) -->
+                <button type="button" id="zoom-g1" class="boton-zoom" aria-pressed="false" aria-label="Ampliar la primera gráfica" title="Ampliar">⤢</button>
+                <button type="button" id="zoom-g2" class="boton-zoom" aria-pressed="false" aria-label="Ampliar la segunda gráfica" title="Ampliar">⤢</button>
+                <button type="button" id="zoom-cerrar" class="boton-zoom boton-zoom-cerrar" aria-label="Volver a la escena" title="Volver a la escena (Esc)" hidden>✕</button>
+            </div>
+            <div id="anuncio" class="sr-only" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <!-- ── CÓMO LEER LA ESCENA (?) ── -->
+    <div id="panel-ayuda" class="panel-flotante panel-ayuda" hidden>
+        <div class="panel-cab"><h2>Cómo leer la escena</h2><button type="button" class="boton-cerrar" data-cerrar="panel-ayuda" aria-label="Cerrar">✕</button></div>
+        <p data-i18n="ayuda-intro">La escena está <strong>comprimida en altura</strong>: de verdad, la base de la nube está a unos 1,5 km del suelo y la torre mide unos 60 m. Por eso el rayo se ve corto.</p>
+        <ul class="key-ideas">
+            <li data-i18n="ayuda-1"><strong>Cada círculo con + o −</strong> representa mucha carga repartida en el granizo y los cristales de hielo, no una bolita suelta. Arriba hay carga +, en medio −, y un poco de + en la base.</li>
+            <li data-i18n="ayuda-2"><strong>El suelo se carga + por inducción:</strong> sus electrones se alejan de la nube. Por eso las cargas + siguen a la nube cuando la arrastras.</li>
+            <li data-i18n="ayuda-3"><strong>El medidor</strong> del poste es un molinillo de campo, como los de las estaciones meteorológicas. Con buen tiempo marca unos 0,1 kV/m; bajo la tormenta, miles de veces más.</li>
+            <li data-i18n="ayuda-4"><strong>Violeta:</strong> el líder escalonado, que baja a saltos y apenas brilla. <strong>Amarillo:</strong> los trazadores, chispas que suben de los objetos. <strong>Blanco:</strong> la descarga de retorno, que sube: es el rayo que ves.</li>
+            <li data-i18n="ayuda-5"><strong>Cámara lenta:</strong> el rótulo de arriba dice a qué ritmo va cada momento. «Lenta»: el líder a 1/1000 y la descarga, hasta 1/100 000. «Muy lenta»: el doble de lenta.</li>
+            <li data-i18n="ayuda-6"><strong>Resplandores dentro de la nube:</strong> la mayoría de las descargas no llegan al suelo; van de una zona de la nube a otra.</li>
+            <li data-i18n="ayuda-7"><strong>Arcos verdes:</strong> los frentes del sonido del trueno, que avanzan a 343 m/s. La línea amarilla discontinua es la luz, que llega casi al instante.</li>
+            <li data-i18n="ayuda-8"><strong>Sin destellos</strong> (en ⚙): el rayo brilla menos y el cielo no se ilumina. Se activa sola si el equipo pide reducir el movimiento.</li>
+        </ul>
+        <div class="card piensa">
+            <h3>Piensa y comprueba</h3>
+            <details><summary>¿El rayo cae siempre en lo más alto?</summary><p>No siempre. La altura ayuda, porque de un objeto alto el trazador sale antes y acorta el camino, pero el rayo se une a la primera chispa que lo alcanza. Mira el recuento: también cae en el árbol con la torre al lado.</p></details>
+            <details><summary>«Un rayo nunca cae dos veces en el mismo sitio». ¿Verdad?</summary><p>Falso. La torre suma impactos rayo tras rayo; un rascacielos como el Empire State recibe unos 20 al año. Además, un mismo rayo suele bajar 3 o 4 veces por el mismo canal: por eso parpadea.</p></details>
+            <details><summary>¿El rayo baja de la nube al suelo?</summary><p>El líder baja, pero apenas se ve. El destello brillante, la descarga de retorno, sube desde el suelo hasta la nube.</p></details>
+            <details><summary>¿El trueno es el choque de las nubes?</summary><p>No. Es el aire del canal, calentado de golpe a unos 30 000 °C, que se expande como un estallido. Retumba porque el canal mide kilómetros y el sonido de cada tramo llega a un tiempo distinto.</p></details>
+            <details><summary>¿Los segundos que cuentas son los kilómetros?</summary><p>No. El sonido tarda unos 3 s en recorrer cada kilómetro (va a 343 m/s). Por eso se dividen los segundos entre 3.</p></details>
+            <details><summary>En el coche estás a salvo, ¿por las ruedas?</summary><p>No por las ruedas: unos centímetros de goma no paran a un rayo que ha recorrido kilómetros de aire. El coche protege porque es una caja de metal: la corriente va por la carrocería, por fuera, hasta el suelo. Con las ventanillas cerradas y sin tocar el metal.</p></details>
+            <details><summary>¿El pararrayos atrae los rayos desde lejos?</summary><p>No. Ofrece un camino seguro hasta el suelo al rayo que ya iba a caer muy cerca: su trazador sale antes que el del tejado.</p></details>
+            <details><summary>¿Cuándo hay que ponerse a cubierto?</summary><p>Si entre el relámpago y el trueno pasan menos de 30 s, la tormenta está a menos de 10 km y un rayo puede alcanzarte: busca refugio y espera 30 minutos después del último trueno.</p></details>
+        </div>
+    </div>
+
+    <!-- ── RETOS (ocultos por defecto) ──────────────────── -->
+    <aside id="panel-retos" class="panel-retos" hidden aria-labelledby="titulo-retos">
+        <div class="panel-cab"><h2 id="titulo-retos">Retos <small id="retos-modo" class="retos-modo"></small></h2><button type="button" class="boton-cerrar" data-cerrar="panel-retos" aria-label="Cerrar">✕</button></div>
+        <ol id="lista-retos" class="lista-retos"></ol>
+        <p class="nota">Se guardan en este navegador, sin enviar nada a ningún sitio.</p>
+        <div class="retos-botones">
+            <button type="button" id="btn-borrar" class="boton-suelto boton-peligro">↺ Borrar lo conseguido</button>
+        </div>
+        <div id="confirmar-borrar" class="confirmar" hidden>
+            <p>¿Borrar los retos conseguidos en este navegador?</p>
+            <div class="retos-botones">
+                <button type="button" id="btn-borrar-si" class="boton-suelto boton-peligro">Sí, borrar</button>
+                <button type="button" id="btn-borrar-no" class="boton-suelto">Cancelar</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/escena-comun.js"></script>
+    <script src="js/arranque-comun.js"></script>
+    <script src="js/dibujo-comun.js"></script>
+    <script src="js/parametros.js"></script>
+    <script src="js/retos-comun.js"></script>
+    <script src="js/retos.js"></script>
+    <script src="js/dibujo.js"></script>
+    <script src="js/fisica.js"></script>
+    <script src="js/escena.js"></script>
+</body>
+</html>
