@@ -827,6 +827,8 @@ function iniciarArrastre() {
     });
     const fin = () => { if (arr) { arr = null; cv.style.cursor = ''; anunciar({ tag: 'nube-' + Date.now(), txt: i18n.t('Nube movida.') }); } };
     cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
+    // touch-action se decide al empezar el toque y no puede depender de la zona: se cancela el scroll solo si el dedo cae sobre la nube.
+    cv.addEventListener('touchstart', (e) => { const t = e.touches[0]; if (e.touches.length === 1 && t && sobreNube(aMundo(t))) e.preventDefault(); }, { passive: false });
     cv.style.touchAction = 'pan-y';
 }
 function iniciarEventos() {
