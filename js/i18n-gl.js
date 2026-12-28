@@ -73,7 +73,7 @@ window.I18N_GL = {
   "¿Los segundos que cuentas son los kilómetros?": "Os segundos que contas son os quilómetros?",
   "No. El sonido tarda unos 3 s en recorrer cada kilómetro (va a 343 m/s). Por eso se dividen los segundos entre 3.": "Non. O son tarda uns 3 s en percorrer cada quilómetro (vai a 343 m/s). Por iso se dividen os segundos entre 3.",
   "En el coche estás a salvo, ¿por las ruedas?": "No coche estás a salvo, polas rodas?",
-  "No por las ruedas: unos centímetros de goma no paran a un rayo que ha recorrido kilómetros de aire. El coche protege porque es una caja de metal: la corriente va por la carrocería, por fuera, hasta el suelo. Con las ventanillas cerradas y sin tocar el metal.": "Non polas rodas: uns centímetros de goma non paran un raio que percorreu quilómetros de aire. O coche protexe porque é unha caixa de metal: a corrente vai pola carrocería, por fóra, ata o chan. Coas fiestras pechadas e sen tocar o metal.",
+  "No por las ruedas: unos centímetros de goma no paran a un rayo que ha recorrido kilómetros de aire. El coche protege porque es una caja de metal: la corriente va por la carrocería, por fuera, hasta el suelo. Con las ventanillas cerradas y sin tocar el metal.": "Non polas rodas: uns centímetros de goma non paran un raio que percorreu quilómetros de aire. O coche protexe porque é unha caixa de metal: a corrente vai pola carrozaría, por fóra, ata o chan. Coas fiestras pechadas e sen tocar o metal.",
   "¿El pararrayos atrae los rayos desde lejos?": "O pararraios atrae os raios desde lonxe?",
   "No. Ofrece un camino seguro hasta el suelo al rayo que ya iba a caer muy cerca: su trazador sale antes que el del tejado.": "Non. Ofrece un camiño seguro ata o chan ao raio que xa ía caer moi preto: o seu trazador sae antes có do tellado.",
   "¿Cuándo hay que ponerse a cubierto?": "Cando hai que porse a cuberto?",
@@ -159,7 +159,7 @@ window.I18N_GL = {
   "DESCARGA DE RETORNO": "DESCARGA DE RETORNO",
   "salió una chispa hacia arriba y se unió al líder. Ahora el destello sube por el canal: eso es el rayo que ves.": "saíu unha faísca cara arriba e uniuse ao líder. Agora o destello sobe pola canle: iso é o raio que ves.",
   "Unos 30 000 A · el aire, a unos 30 000 °C": "Uns 30 000 A · o aire, a uns 30 000 °C",
-  "Dura una diezmilésima de segundo": "Dura unha diezmilésima de segundo",
+  "Dura una diezmilésima de segundo": "Dura unha dezmilésima de segundo",
   "Otra descarga sube por el mismo canal. Cada una lleva al suelo más carga negativa de la nube.": "Outra descarga sobe pola mesma canle. Cada unha leva ao chan máis carga negativa da nube.",
   "OTRA DESCARGA": "OUTRA DESCARGA",
   "El canal sigue caliente y abierto. Unas centésimas de segundo después baja por él otro líder, de un tirón y sin ramas, y el destello vuelve a subir.": "A canle segue quente e aberta. Unhas centésimas de segundo despois baixa por ela outro líder, dunha tirada e sen ramas, e o destello volve subir.",
@@ -242,5 +242,10 @@ window.I18N_GL = {
   "ayuda-5": "<strong>Cámara lenta:</strong> o rótulo de arriba di a que ritmo vai cada momento. «Lenta»: o líder a 1/1000 e a descarga, ata 1/100 000. «Moi lenta»: o dobre de lenta.",
   "ayuda-6": "<strong>Resplandores dentro da nube:</strong> a maioría das descargas non chegan ao chan; van dunha zona da nube a outra.",
   "ayuda-7": "<strong>Arcos verdes:</strong> as frontes do son do trono, que avanzan a 343 m/s. A liña amarela descontinua é a luz, que chega case ao instante.",
-  "ayuda-8": "<strong>Sen destellos</strong> (en ⚙): o raio brilla menos e o ceo non se ilumina. Actívase soa se o equipo pide reducir o movemento."
+  "ayuda-8": "<strong>Sen destellos</strong> (en ⚙): o raio brilla menos e o ceo non se ilumina. Actívase soa se o equipo pide reducir o movemento.",
+  "Qué se ve": "Que se ve",
+  "Experimento": "Experimento",
+  "Explicación": "Explicación",
+  "Gráficas": "Gráficas",
+  "Ocultar": "Agochar"
 };

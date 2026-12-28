@@ -819,11 +819,11 @@ const sobreNube = (p) => p && S.modo === 'tormenta' && !S.zoom && p.y < 250 && p
 function iniciarArrastre() {
     const cv = document.querySelector('#canvas-container canvas');
     let arr = null;
-    cv.addEventListener('pointerdown', (e) => { const p = aMundo(e); if (sobreNube(p)) { arr = { x: p.x, nx: S.tor.nx }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; e.preventDefault(); } });
+    cv.addEventListener('pointerdown', (e) => { const p = aMundo(e); if (sobreNube(p)) { arr = { x: p.x, nx: S.tor.nx }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'pointer'; e.preventDefault(); } });
     cv.addEventListener('pointermove', (e) => {
         const p = aMundo(e);
         if (arr && p) { S.tor.nx = Math.max(-NX_MAX, Math.min(NX_MAX, arr.nx + p.x - arr.x)); return; }
-        cv.style.cursor = sobreNube(p) ? 'grab' : '';
+        cv.style.cursor = sobreNube(p) ? 'pointer' : '';
     });
     const fin = () => { if (arr) { arr = null; cv.style.cursor = ''; anunciar({ tag: 'nube-' + Date.now(), txt: i18n.t('Nube movida.') }); } };
     cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
@@ -951,3 +951,13 @@ function colocarSello() {
         ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => { a.style[k] = ''; });
     }
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+const MANDOS_LADO = ['mandos-tormenta', 'mandos-trueno'];   // en el móvil girado, los mandos de debajo de la escena van a la columna izquierda
+window.VISTAS_APAISADO = [
+    { nombre: 'Experimento', x: 0, y: 0, w: 884, h: 540, mandos: MANDOS_LADO },
+    { nombre: 'Explicación', x: 888, y: 0, w: 442, h: 298, mandos: MANDOS_LADO },
+    { nombre: 'Gráficas', x: 888, y: 298, w: 442, h: 382, mandos: MANDOS_LADO },
+];

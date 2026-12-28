@@ -242,5 +242,10 @@ window.I18N_EU = {
   "ayuda-5": "<strong>Kamera motela:</strong> goiko errotuluak une bakoitza zer erritmotan doan esaten du. «Motela»: liderra 1/1000ean eta deskarga, 1/100 000raino. «Oso motela»: bi aldiz motelago.",
   "ayuda-6": "<strong>Distirak hodeiaren barruan:</strong> deskarga gehienak ez dira lurrera iristen; hodeiaren gune batetik bestera doaz.",
   "ayuda-7": "<strong>Arku berdeak:</strong> trumoiaren soinuaren frontak, 343 m/s-ko abiaduran aurrera doazenak. Marra hori etena argia da, ia berehala iristen dena.",
-  "ayuda-8": "<strong>Distirarik gabe</strong> (⚙ atalean): tximistak gutxiago distiratzen du eta zerua ez da argitzen. Berez aktibatzen da gailuak mugimendua murrizteko eskatzen badu."
+  "ayuda-8": "<strong>Distirarik gabe</strong> (⚙ atalean): tximistak gutxiago distiratzen du eta zerua ez da argitzen. Berez aktibatzen da gailuak mugimendua murrizteko eskatzen badu.",
+  "Qué se ve": "Zer ikusten da",
+  "Experimento": "Esperimentua",
+  "Explicación": "Azalpena",
+  "Gráficas": "Grafikoak",
+  "Ocultar": "Ezkutatu"
 };
