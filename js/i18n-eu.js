@@ -244,5 +244,8 @@ window.I18N_EU = {
   "ayuda-7": "<strong>Arku berdeak:</strong> trumoiaren soinuaren frontak, 343 m/s-ko abiaduran aurrera doazenak. Marra hori etena argia da, ia berehala iristen dena.",
   "ayuda-8": "<strong>Distirarik gabe</strong> (⚙ atalean): tximistak gutxiago distiratzen du eta zerua ez da argitzen. Berez aktibatzen da gailuak mugimendua murrizteko eskatzen badu.",
   "Qué se ve": "Zer ikusten da",
+  "Experimento": "Esperimentua",
+  "Explicación": "Azalpena",
+  "Gráficas": "Grafikoak",
   "Ocultar": "Ezkutatu"
 };

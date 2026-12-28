@@ -247,5 +247,8 @@ window.I18N_EN = {
   "ayuda-8": "<strong>No flashes</strong> (in ⚙): the lightning is dimmer and the sky does not light up. It switches on by itself if the device asks for reduced motion.",
   "d = 0,343 · t": "d = 0.343 · t",
   "Qué se ve": "What you see",
+  "Experimento": "Experiment",
+  "Explicación": "Explanation",
+  "Gráficas": "Graphs",
   "Ocultar": "Hide"
 };

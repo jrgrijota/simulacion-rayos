@@ -245,5 +245,8 @@ window.I18N_VA = {
   "ayuda-7": "<strong>Arcs verds:</strong> els fronts del so del tro, que avancen a 343 m/s. La línia groga discontínua és la llum, que arriba gairebé a l'instant.",
   "ayuda-8": "<strong>Sense centelleigs</strong> (a ⚙): el llamp brilla menys i el cel no s'il·lumina. S'activa sola si l'equip demana reduir el moviment.",
   "Qué se ve": "Què es veu",
+  "Experimento": "Experiment",
+  "Explicación": "Explicació",
+  "Gráficas": "Gràfiques",
   "Ocultar": "Amaga"
 };

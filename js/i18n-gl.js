@@ -244,5 +244,8 @@ window.I18N_GL = {
   "ayuda-7": "<strong>Arcos verdes:</strong> as frontes do son do trono, que avanzan a 343 m/s. A liña amarela descontinua é a luz, que chega case ao instante.",
   "ayuda-8": "<strong>Sen destellos</strong> (en ⚙): o raio brilla menos e o ceo non se ilumina. Actívase soa se o equipo pide reducir o movemento.",
   "Qué se ve": "Que se ve",
+  "Experimento": "Experimento",
+  "Explicación": "Explicación",
+  "Gráficas": "Gráficas",
   "Ocultar": "Agochar"
 };

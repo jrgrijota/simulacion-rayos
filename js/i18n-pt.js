@@ -248,5 +248,8 @@ window.I18N_PT = {
   "ayuda-8": "<strong>Sem clarões</strong> (em ⚙): o raio brilha menos e o céu não se ilumina. Liga sozinho se o dispositivo pedir movimento reduzido.",
   "d = 0,343 · t": "d = 0,343 · t",
   "Qué se ve": "O que se vê",
+  "Experimento": "Experimento",
+  "Explicación": "Explicação",
+  "Gráficas": "Gráficos",
   "Ocultar": "Ocultar"
 };
