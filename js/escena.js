@@ -819,11 +819,11 @@ const sobreNube = (p) => p && S.modo === 'tormenta' && !S.zoom && p.y < 250 && p
 function iniciarArrastre() {
     const cv = document.querySelector('#canvas-container canvas');
     let arr = null;
-    cv.addEventListener('pointerdown', (e) => { const p = aMundo(e); if (sobreNube(p)) { arr = { x: p.x, nx: S.tor.nx }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; e.preventDefault(); } });
+    cv.addEventListener('pointerdown', (e) => { const p = aMundo(e); if (sobreNube(p)) { arr = { x: p.x, nx: S.tor.nx }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'pointer'; e.preventDefault(); } });
     cv.addEventListener('pointermove', (e) => {
         const p = aMundo(e);
         if (arr && p) { S.tor.nx = Math.max(-NX_MAX, Math.min(NX_MAX, arr.nx + p.x - arr.x)); return; }
-        cv.style.cursor = sobreNube(p) ? 'grab' : '';
+        cv.style.cursor = sobreNube(p) ? 'pointer' : '';
     });
     const fin = () => { if (arr) { arr = null; cv.style.cursor = ''; anunciar({ tag: 'nube-' + Date.now(), txt: i18n.t('Nube movida.') }); } };
     cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
