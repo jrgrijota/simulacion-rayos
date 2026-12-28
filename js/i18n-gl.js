@@ -242,5 +242,7 @@ window.I18N_GL = {
   "ayuda-5": "<strong>Cámara lenta:</strong> o rótulo de arriba di a que ritmo vai cada momento. «Lenta»: o líder a 1/1000 e a descarga, ata 1/100 000. «Moi lenta»: o dobre de lenta.",
   "ayuda-6": "<strong>Resplandores dentro da nube:</strong> a maioría das descargas non chegan ao chan; van dunha zona da nube a outra.",
   "ayuda-7": "<strong>Arcos verdes:</strong> as frontes do son do trono, que avanzan a 343 m/s. A liña amarela descontinua é a luz, que chega case ao instante.",
-  "ayuda-8": "<strong>Sen destellos</strong> (en ⚙): o raio brilla menos e o ceo non se ilumina. Actívase soa se o equipo pide reducir o movemento."
+  "ayuda-8": "<strong>Sen destellos</strong> (en ⚙): o raio brilla menos e o ceo non se ilumina. Actívase soa se o equipo pide reducir o movemento.",
+  "Qué se ve": "Que se ve",
+  "Ocultar": "Agochar"
 };

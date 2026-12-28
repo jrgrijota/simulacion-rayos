@@ -243,5 +243,7 @@ window.I18N_VA = {
   "ayuda-5": "<strong>Càmera lenta:</strong> el rètol de dalt diu a quin ritme va cada moment. «Lenta»: el líder a 1/1000 i la descàrrega, fins a 1/100 000. «Molt lenta»: el doble de lenta.",
   "ayuda-6": "<strong>Resplendors dins del núvol:</strong> la majoria de les descàrregues no arriben a terra; van d'una zona del núvol a una altra.",
   "ayuda-7": "<strong>Arcs verds:</strong> els fronts del so del tro, que avancen a 343 m/s. La línia groga discontínua és la llum, que arriba gairebé a l'instant.",
-  "ayuda-8": "<strong>Sense centelleigs</strong> (a ⚙): el llamp brilla menys i el cel no s'il·lumina. S'activa sola si l'equip demana reduir el moviment."
+  "ayuda-8": "<strong>Sense centelleigs</strong> (a ⚙): el llamp brilla menys i el cel no s'il·lumina. S'activa sola si l'equip demana reduir el moviment.",
+  "Qué se ve": "Què es veu",
+  "Ocultar": "Amaga"
 };

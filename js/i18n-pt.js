@@ -246,5 +246,7 @@ window.I18N_PT = {
   "ayuda-6": "<strong>Brilhos dentro da nuvem:</strong> a maioria das descargas nunca chega ao chão; vão de uma parte da nuvem para outra.",
   "ayuda-7": "<strong>Arcos verdes:</strong> as frentes do som do trovão, que avançam a 343 m/s. A linha amarela tracejada é a luz, que chega quase no mesmo instante.",
   "ayuda-8": "<strong>Sem clarões</strong> (em ⚙): o raio brilha menos e o céu não se ilumina. Liga sozinho se o dispositivo pedir movimento reduzido.",
-  "d = 0,343 · t": "d = 0,343 · t"
+  "d = 0,343 · t": "d = 0,343 · t",
+  "Qué se ve": "O que se vê",
+  "Ocultar": "Ocultar"
 };

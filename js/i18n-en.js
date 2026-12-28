@@ -245,5 +245,7 @@ window.I18N_EN = {
   "ayuda-6": "<strong>Glows inside the cloud:</strong> most discharges never reach the ground; they go from one part of the cloud to another.",
   "ayuda-7": "<strong>Green arcs:</strong> the fronts of the thunder's sound, moving at 343 m/s. The dashed yellow line is the light, which arrives almost instantly.",
   "ayuda-8": "<strong>No flashes</strong> (in ⚙): the lightning is dimmer and the sky does not light up. It switches on by itself if the device asks for reduced motion.",
-  "d = 0,343 · t": "d = 0.343 · t"
+  "d = 0,343 · t": "d = 0.343 · t",
+  "Qué se ve": "What you see",
+  "Ocultar": "Hide"
 };
